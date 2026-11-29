@@ -16,19 +16,30 @@ export function nativeChristmas(): ChristmasAndroidBridge | undefined {
   return (window as unknown as { ChristmasAndroid?: ChristmasAndroidBridge }).ChristmasAndroid;
 }
 const FAMILY_KEY = 'christmas-village-family-key';
+const NATIVE_FAMILY_KEY_OVERRIDE = 'christmas-village-family-key-override-v1';
 export function readFamilyKey() {
   const native = nativeChristmas();
   if (native) {
+    // The Android app's BuildConfig.FAMILY_KEY is fixed when the APK is built.
+    // A parent can rotate the Cloudflare Worker key and recover this tablet
+    // without reinstalling by providing a replacement stored only on-device.
+    try {
+      const override = localStorage.getItem(NATIVE_FAMILY_KEY_OVERRIDE);
+      if (override) return override;
+    } catch { /* Fall through to the bundled credential. */ }
     try { return native.familyKey(); } catch { return ''; }
   }
   try { return localStorage.getItem(FAMILY_KEY) || ''; } catch { return ''; }
 }
 export function storeFamilyKey(value: string) {
-  if (nativeChristmas()) return; // Native builds have their key set during CI; never ask children to type it.
+  const storageKey = nativeChristmas() ? NATIVE_FAMILY_KEY_OVERRIDE : FAMILY_KEY;
   try {
-    if (value) localStorage.setItem(FAMILY_KEY, value);
-    else localStorage.removeItem(FAMILY_KEY);
-  } catch { /* Session can still use the key in memory. */ }
+    if (value) localStorage.setItem(storageKey, value);
+    else localStorage.removeItem(storageKey);
+    return true;
+  } catch {
+    return false;
+  }
 }
 export function familyToday() {
   const parts = Intl.DateTimeFormat('en-US', { timeZone: 'America/Detroit', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());

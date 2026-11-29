@@ -350,7 +350,7 @@ export default function App() {
   const [child, setChild] = useState<ChildId | null>(readDeviceChild);
   const [settingsOpen, setSettingsOpen] = useState(() => readDeviceChild() === null);
   const [familyKey, setFamilyKey] = useState(readFamilyKey);
-  const [keyDraft, setKeyDraft] = useState(familyKey);
+  const [keyDraft, setKeyDraft] = useState(nativeApp ? '' : familyKey);
   const [state, setState] = useState<VillageState>({ wishes: [], completed: [], opened: [] });
   const [status, setStatus] = useState<'loading' | 'ready' | 'needs-key' | 'error'>(familyKey ? 'loading' : 'needs-key');
   const [error, setError] = useState('');
@@ -385,8 +385,23 @@ export default function App() {
     if (!child) return;
     const key = keyDraft.trim();
     if (!key) return;
-    storeFamilyKey(key); setFamilyKey(key);
-    await reload(child, key);
+    // Verify the replacement before persisting it. A mistyped key should
+    // never overwrite the last working credential on this tablet.
+    const seq = ++sequence.current;
+    setStatus('loading');
+    setError('');
+    try {
+      await requestApi<VillageState>('state?child=' + child, { key });
+      if (seq !== sequence.current) return;
+      if (!storeFamilyKey(key)) throw new Error('Unable to save the family key on this tablet. Check that app storage is enabled.');
+      setKeyDraft('');
+      setFamilyKey(key);
+      // familyKey change triggers reload using the newly stored override.
+    } catch (e) {
+      if (seq !== sequence.current) return;
+      setStatus('error');
+      setError(e instanceof Error ? e.message : 'The new family key could not be verified.');
+    }
   }
   async function addWish(name: string, icon: string) {
     if (!child) return;
@@ -423,6 +438,10 @@ export default function App() {
     setTab(destination.tab);
   };
   const isReady = status === 'ready';
+  const invalidFamilyKey = status === 'error' &&
+    (/family key required or incorrect/i.test(error) ||
+     /missing its family configuration/i.test(error));
+  const canUpdateFamilyKey = !nativeApp || invalidFamilyKey;
   const untilChristmas = daysTillChristmas();
   const atVillage = Boolean(child && tab === 'home');
   return (
@@ -444,16 +463,21 @@ export default function App() {
           <h3>{nativeApp ? '🎄 Loading Christmas Village' : '🔒 Connect the family’s Christmas storage'}</h3>
           <p>{nativeApp ? 'Your wishes and Glitter’s Diary sync automatically in the Android app.' :
             'Wish lists, Glitter’s photos and recordings, and daily progress are private and shared between devices.'}</p>
-          {!nativeApp && <form className="family-key-form" onSubmit={connect}>
-            <label htmlFor="family-key">Family key</label>
+          {status === 'error' && <p className="form-error" role="alert">{error}</p>}
+          {nativeApp && invalidFamilyKey && <p className="family-key-recovery-help">
+            The family key has changed. A grown-up can enter the current key below to reconnect this tablet.
+            It will be saved on this tablet only, so you won’t need to reinstall the app.
+          </p>}
+          {canUpdateFamilyKey && <form className="family-key-form" onSubmit={connect}>
+            <label htmlFor="family-key">{nativeApp ? 'Update family key' : 'Family key'}</label>
             <input type="password" id="family-key" value={keyDraft} autoComplete="off"
-              onChange={e => setKeyDraft(e.target.value)} placeholder="Family access key" />
+              onChange={e => setKeyDraft(e.target.value)} placeholder="Current family access key" />
             <button className="action" type="submit" disabled={!keyDraft.trim() || status === 'loading'}>
-              {status === 'loading' ? 'Connecting…' : 'Connect'}
+              {status === 'loading' ? 'Checking…' : nativeApp ? 'Save and reconnect' : 'Connect'}
             </button>
           </form>}
-          {status === 'error' && <><p className="form-error" role="alert">{error}</p>
-            {nativeApp && <button className="action secondary" onClick={() => void reload()}>Try again</button>}</>}
+          {status === 'error' && nativeApp && !invalidFamilyKey &&
+            <button className="action secondary" onClick={() => void reload()}>Try again</button>}
           {status === 'loading' && <p role="status">Loading family data…</p>}
         </div>}
         {child && isReady && error && <p className="form-error" role="alert">{error}</p>}
