@@ -1,9 +1,11 @@
-export type Sound = 'rain' | 'ocean' | 'breeze' | 'musicbox';
+export type Sound = 'rain' | 'ocean' | 'breeze' | 'musicbox' | 'cloudpiano' | 'moonbells';
 export const sounds: { id: Sound; name: string; icon: string; description: string }[] = [
   { id: 'rain', name: 'Rainy Day', icon: '🌧️', description: 'Soft, steady rain' },
   { id: 'ocean', name: 'Ocean Waves', icon: '🌊', description: 'Slow rolling waves' },
   { id: 'breeze', name: 'Gentle Breeze', icon: '🍃', description: 'A quiet, airy sound' },
-  { id: 'musicbox', name: 'Dreamy Music Box', icon: '🎵', description: 'An original little tune' }
+  { id: 'musicbox', name: 'Dreamy Music Box', icon: '🎵', description: 'A soft winding melody' },
+  { id: 'cloudpiano', name: 'Cloud Piano', icon: '☁️', description: 'Gentle floating notes' },
+  { id: 'moonbells', name: 'Moonlight Bells', icon: '🌙', description: 'A peaceful bell song' }
 ];
 
 let context: AudioContext | null = null;
@@ -43,15 +45,20 @@ export async function playSound(sound: Sound) {
   try {
     await ctx.resume();
     if (session !== currentSession) return;
-    if (sound === 'musicbox') {
-      // Original melody, not sourced from a streaming service.
-      const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440, 392];
+    if (sound === 'musicbox' || sound === 'cloudpiano' || sound === 'moonbells') {
+      // Three short original melodies, generated on-device. No streamed music.
+      const melodies: Record<'musicbox'|'cloudpiano'|'moonbells', number[]> = {
+        musicbox: [523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440, 392],
+        cloudpiano: [392, 523.25, 587.33, 440, 523.25, 659.25, 587.33, 392],
+        moonbells: [659.25, 587.33, 440, 493.88, 523.25, 392, 440, 349.23]
+      };
+      const melody = melodies[sound];
       let index = 0;
       note(ctx, melody[0]);
       melodyInterval = setInterval(() => {
         index = (index + 1) % melody.length;
         note(ctx, melody[index]);
-      }, 660);
+      }, sound === 'cloudpiano' ? 850 : sound === 'moonbells' ? 980 : 660);
       return;
     }
     const length = ctx.sampleRate * 4;
