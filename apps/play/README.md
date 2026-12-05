@@ -3,8 +3,8 @@
 A separate React + Vite child-friendly app in the Kids monorepo. Web: `https://kids.corypahl.dev/play/`. Android package: `dev.corypahl.kidsplay`.
 
 ## Activities
-- **Calm Timers:** 1-60 minute countdown with rain, ocean, breeze and an original music-box melody generated locally by Web Audio. Start/pause/reset; audio stops when time expires.
-- **Music Corner:** the same four locally-generated sounds and a parent-curated list of **visible official YouTube video embeds**. No YouTube Music scraping, stream extraction, hidden players or background YouTube playback.
+- **Calm Timers:** 1-60 minute countdown with rain, ocean, breeze and three original gentle melodies generated locally by Web Audio. Start/pause/reset; audio stops when time expires.
+- **Music Corner:** the same six locally-generated sounds and a parent-curated list of **visible official YouTube video embeds**. No YouTube Music scraping, stream extraction, hidden players or background YouTube playback.
 - **Safe Browser:** Android-only integration that opens the existing Parental Control app's Chromium-based approved browser. This is intentionally unavailable on the desktop web preview, where an iframe cannot enforce the same protections.
 - **Drawing Pad:** finger/mouse/stylus drawing, brush, eraser, automatic per-profile local draft, PNG export via browser download or supported native share.
 - **Fidget Trading:** fictional single-player exchanges with a pretend character, rarity, collecting and gifts. No currency, chat, purchases or real peer interactions. Collection saved per child in device localStorage.
