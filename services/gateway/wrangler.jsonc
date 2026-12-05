@@ -11,6 +11,10 @@
     {
       "binding": "CHRISTMAS",
       "service": "kids-christmas"
+    },
+    {
+      "binding": "PLAY",
+      "service": "kids-play"
     }
   ]
 }

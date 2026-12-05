@@ -12,7 +12,8 @@
     "build:gateway": "npm run build --workspace kids-gateway",
     "lint": "npm run lint --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "build:christmas": "npm run build --workspace kids-christmas"
+    "build:christmas": "npm run build --workspace kids-christmas",
+    "build:play": "npm run build --workspace kids-play"
   },
   "engines": {
     "node": ">=22.13.0"

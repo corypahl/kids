@@ -39,3 +39,7 @@ flowchart TD
 | `/christmas/*` | `CHRISTMAS` | `kids-christmas` | Slices `/christmas` prefix and forwards to `CHRISTMAS` binding |
 
 Requests forwarded through Service Bindings preserve request headers, query strings, and HTTP methods. The gateway does not handle application logic or rendering beyond the landing hub.
+
+## Appy Place
+
+`apps/play` deploys independently as Worker `kids-play`, with static Vite assets and a worker-owned `/api/music` endpoint for a parent-curated playlist. The gateway maps `/play/*` to the `PLAY` service binding, stripping the prefix. The Android WebView wrapper loads the same public route and launches the parental-control browser's existing policy-enforced activity for approved browsing. Existing Zero Trust policies should cover the whole `kids.corypahl.dev` host including `/play/*`. No new databases are required: fidgets and drawings are locally stored on device.

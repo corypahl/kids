@@ -6,6 +6,7 @@ Monorepo for family and kids applications and supporting edge services.
 
 - `apps/bedtime`: Bedtime Routine Spinner interactive checklist for Emma and Sophie.
 - `apps/christmas`: Christmas Village for Emma, Sophie, and Adam.
+- `apps/play`: React Appy Place web + Android shell: calming timers/music, approved browsing, drawing, and fidget trading.
 - `services/gateway`: Cloudflare Worker routing `kids.corypahl.dev` to downstream applications via Service Bindings.
 - `docs/`: Architecture and migration documentation.
 
@@ -18,6 +19,7 @@ Each application is an independently deployable Cloudflare Worker project. The r
 | `kids.corypahl.dev/` | `kids-gateway` | *(Internal)* | Kids portal hub with quick launch cards |
 | `kids.corypahl.dev/bedtime/*` | `kids-gateway` | `kids-bedtime` | Bedtime Routine Spinner app |
 | `kids.corypahl.dev/christmas/*` | `kids-gateway` | `kids-christmas` | Christmas Village games, activities, wish lists |
+| `kids.corypahl.dev/play/*` | `kids-gateway` | `kids-play` | Appy Place React activities and Android wrapper |
 
 ## Getting started
 

@@ -9,6 +9,7 @@ import christmasWorker from "../../../apps/christmas/worker/index.js";
 const routeCases = [
   ["bedtime", "BEDTIME"],
   ["christmas", "CHRISTMAS"],
+  ["play", "PLAY"],
 ];
 
 describe("kids gateway", () => {
@@ -18,6 +19,7 @@ describe("kids gateway", () => {
     assert.deepEqual(config.services, [
       { binding: "BEDTIME", service: "kids-bedtime" },
       { binding: "CHRISTMAS", service: "kids-christmas" },
+      { binding: "PLAY", service: "kids-play" },
     ]);
   });
 
@@ -29,6 +31,8 @@ describe("kids gateway", () => {
     assert.match(html, /Kids Hub/);
     assert.match(html, /Bedtime Routine/);
     assert.match(html, /Christmas Village/);
+    assert.match(html, /Appy Place/);
+    assert.ok(html.includes('href="/play/"'));
     assert.match(html, /href="\/christmas\/"/);
     assert.match(html, /href="\/bedtime\/"/);
   });
