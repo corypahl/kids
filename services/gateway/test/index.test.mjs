@@ -32,7 +32,7 @@ describe("kids gateway", () => {
     assert.match(html, /Bedtime Routine/);
     assert.match(html, /Christmas Village/);
     assert.match(html, /Play Studio/);
-    assert.match(html, /href="\\/play\\/"/);
+    assert.ok(html.includes('href="/play/"'));
     assert.match(html, /href="\/christmas\/"/);
     assert.match(html, /href="\/bedtime\/"/);
   });
