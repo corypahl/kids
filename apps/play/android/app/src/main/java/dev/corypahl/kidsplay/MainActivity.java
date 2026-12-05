@@ -88,7 +88,7 @@ public final class MainActivity extends Activity {
         panel.setPadding(dp(24), dp(24), dp(24), dp(24));
         panel.setBackgroundColor(Color.WHITE);
         TextView message = new TextView(this);
-        message.setText("Play Studio couldn't connect. Check Wi-Fi, then try again.");
+        message.setText("Appy Place couldn't connect. Check Wi-Fi, then try again.");
         message.setTextSize(19);
         message.setGravity(Gravity.CENTER);
         panel.addView(message);

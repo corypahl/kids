@@ -1,4 +1,4 @@
-# Play Studio
+# Appy Place
 
 A separate React + Vite child-friendly app in the Kids monorepo. Web: `https://kids.corypahl.dev/play/`. Android package: `dev.corypahl.kidsplay`.
 
@@ -27,3 +27,6 @@ This is a format example, not a real playable video. You must review each video'
 The app needs its own Play Console package registration. Use the existing Kids repo upload-key and publisher-service-account secrets. Internal testing publishing is manual and opt-in.
 
 All app data is local. The timer and audio operate while the app is foregrounded; an OS suspension or process kill may stop them.
+
+## Branding and icons
+The app is **Appy Place**. The supplied square illustration is optimized at `public/appy-place.webp` for the web home, favicon, and installable web manifest, and reused for the Android adaptive launcher icon under `android/app/src/main/res/drawable/`. The technical Worker name `kids-play`, URL `/play/`, and Android application ID `dev.corypahl.kidsplay` intentionally stay unchanged to preserve integrations.

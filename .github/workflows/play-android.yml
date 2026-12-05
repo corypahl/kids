@@ -1,4 +1,4 @@
-name: "Build/Publish: Play Studio Android"
+name: "Build/Publish: Appy Place Android"
 
 on:
   pull_request:

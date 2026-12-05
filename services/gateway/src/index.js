@@ -165,8 +165,8 @@ function renderPortalHtml() {
         <span class="card-link">Enter Village &rarr;</span>
       </a>
       <a class="card" href="/play/">
-        <div class="card-icon">🎨</div>
-        <h2>Play Studio <span aria-hidden="true">&rarr;</span></h2>
+        <div class="card-icon"><img src="/play/appy-place.webp" alt="" width="70" height="70" style="display:block;max-width:100%;border-radius:16px"></div>
+        <h2>Appy Place <span aria-hidden="true">&rarr;</span></h2>
         <p>Calming timers and music, safe browsing, drawing, and pretend fidget trading.</p>
         <span class="card-link">Start Playing &rarr;</span>
       </a>

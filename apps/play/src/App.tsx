@@ -92,7 +92,7 @@ export function App() {
   const current = sections.find(x => x.id === page);
   return <div className="app-shell">
     <aside className="sidebar">
-      <button className="brand" onClick={() => selectPage('home')}><span>✦</span> Play Studio</button>
+      <button className="brand" onClick={() => selectPage('home')}><img src="./appy-place.webp" className="brand-logo" alt=""/> Appy Place</button>
       <p className="sidebar-label">LET'S PLAY</p>
       <nav aria-label="Activities">
         <button className={page === 'home' ? 'nav-item selected' : 'nav-item'} onClick={() => selectPage('home')}><span>🏠</span> My Studio</button>
@@ -103,14 +103,14 @@ export function App() {
     <main className="main-panel">
       <header className="topbar">
         <button className="back-home" onClick={() => selectPage('home')} aria-label="Go home">✦</button>
-        <span className="crumb">PLAY STUDIO <span className="crumb-separator">/</span> {current?.title || 'My Studio'}</span>
+        <span className="crumb">APPY PLACE <span className="crumb-separator">/</span> {current?.title || 'My Studio'}</span>
         <div className="topbar-right">
           {running && <button className="tiny-timer" onClick={() => selectPage('timer')}>⏳ {timeLabel(seconds)}</button>}
           <label className="profile-picker"><span>Playing as</span><select value={child} onChange={e => setProfile(e.target.value as Child)} aria-label="Select child">{(Object.keys(names) as Child[]).map(id => <option key={id} value={id}>{names[id]}</option>)}</select></label>
         </div>
       </header>
       {page === 'home' && <div className="home-content">
-        <div className="welcome"><div className="eyebrow">YOUR HAPPY LITTLE CORNER</div><h1>Hi, {names[child]}! <span>👋</span></h1><p>What sounds fun today? Pick a cozy activity and make it your own.</p><div className="welcome-deco">✨ ☀️ ✨</div></div>
+        <div className="welcome"><div className="eyebrow">YOUR HAPPY LITTLE CORNER</div><h1>Hi, {names[child]}! <span>👋</span></h1><p>What sounds fun today? Pick a cozy activity and make it your own.</p><img className="welcome-logo" src="./appy-place.webp" alt="Appy Place illustrated logo"/></div>
         <div className="section-title"><h2>Choose an activity</h2><span>5 things to explore</span></div>
         <div className="activity-grid">{sections.map(s => <button className={'activity-card card-' + s.id} key={s.id} onClick={() => selectPage(s.id)}><span className="activity-icon">{s.icon}</span><strong>{s.title}</strong><small>{s.detail}</small><span className="activity-go">Let's go →</span></button>)}</div>
       </div>}
@@ -207,10 +207,10 @@ function DrawingPage({ child }: { child: Child }) {
     if (!canvas.current) return;
     const blob = await new Promise<Blob | null>(resolve => canvas.current!.toBlob(resolve, 'image/png'));
     if (!blob) { setMessage('Could not save this picture.'); return; }
-    const filename = 'play-studio-' + child + '.png';
+    const filename = 'appy-place-' + child + '.png';
     const file = new File([blob], filename, { type: 'image/png' });
     if (navigator.canShare?.({ files: [file] }) && navigator.share) {
-      try { await navigator.share({ files: [file], title: 'My Play Studio picture' }); return; } catch { /* fallback */ }
+      try { await navigator.share({ files: [file], title: 'My Appy Place picture' }); return; } catch { /* fallback */ }
     }
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a'); link.href=url;link.download=filename;link.click();
